@@ -1,0 +1,291 @@
+/* GENERAL STYLING */
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    padding: 0;
+    font-family: Arial, sans-serif;
+    background: #f2f5f9;
+    color: #333;
+}
+
+/* HEADER */
+header {
+    background: #17365d;
+    color: white;
+    text-align: center;
+    padding: 25px;
+}
+
+header h1 {
+    margin: 0;
+    font-size: 32px;
+}
+
+header p {
+    margin-bottom: 0;
+}
+
+/* MAIN CONTENT */
+main {
+    max-width: 1100px;
+    margin: 30px auto;
+    padding: 25px;
+    background: white;
+    border-radius: 12px;
+    box-shadow: 0 3px 12px rgba(0,0,0,0.08);
+}
+
+h2 {
+    color: #17365d;
+}
+
+h3 {
+    color: #254b70;
+}
+
+/* DASHBOARD CARDS */
+.dashboard,
+.stock-summary {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+    gap: 18px;
+    margin: 20px 0;
+}
+
+.card {
+    background: #edf4fc;
+    padding: 20px;
+    border-radius: 10px;
+    text-align: center;
+    border-left: 5px solid #2874a6;
+}
+
+.card h3 {
+    margin-top: 0;
+    font-size: 16px;
+}
+
+.card h2 {
+    font-size: 28px;
+    margin-bottom: 0;
+}
+
+/* MANAGEMENT BUTTONS */
+.buttons {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 15px;
+    margin-top: 20px;
+}
+
+a {
+    text-decoration: none;
+}
+
+.buttons a,
+button {
+    display: inline-block;
+    background: #1769aa;
+    color: white;
+    padding: 12px 16px;
+    border: none;
+    border-radius: 7px;
+    cursor: pointer;
+    text-align: center;
+    font-size: 14px;
+}
+
+.buttons a:hover,
+button:hover {
+    background: #104b7a;
+}
+
+/* FORMS */
+form {
+    margin: 20px 0;
+}
+
+input,
+select,
+textarea {
+    width: 100%;
+    padding: 11px;
+    margin: 8px 0 15px;
+    border: 1px solid #ccc;
+    border-radius: 6px;
+    font-size: 14px;
+}
+
+label {
+    font-weight: bold;
+}
+
+/* TABLES */
+table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-top: 20px;
+}
+
+th {
+    background: #17365d;
+    color: white;
+    padding: 12px;
+}
+
+td {
+    padding: 12px;
+    border-bottom: 1px solid #ddd;
+    text-align: center;
+}
+
+tr:hover {
+    background: #f3f7fb;
+}
+
+/* MEDICINE EXPIRY STATUS LABELS */
+.status-badge {
+    display: inline-block;
+    padding: 8px 12px;
+    border-radius: 20px;
+    font-weight: bold;
+    font-size: 13px;
+}
+
+/* EXPIRED */
+.expired {
+    background: #ffe0e0;
+    color: #c62828;
+}
+
+/* EXPIRING SOON */
+.expiring {
+    background: #fff2cc;
+    color: #a66a00;
+}
+
+/* SAFE */
+.safe {
+    background: #d9f5e3;
+    color: #187a3d;
+}
+
+/* STOCK STATUS */
+.available {
+    background: #d9f5e3;
+    color: #187a3d;
+}
+
+.low-stock {
+    background: #fff2cc;
+    color: #a66a00;
+}
+
+.out-of-stock {
+    background: #ffe0e0;
+    color: #c62828;
+}
+
+/* ALERT MESSAGES */
+.success {
+    background: #d9f5e3;
+    color: #187a3d;
+    padding: 12px;
+    border-radius: 6px;
+    margin: 12px 0;
+}
+
+.error {
+    background: #ffe0e0;
+    color: #c62828;
+    padding: 12px;
+    border-radius: 6px;
+    margin: 12px 0;
+}
+
+.warning {
+    background: #fff2cc;
+    color: #a66a00;
+    padding: 12px;
+    border-radius: 6px;
+    margin: 12px 0;
+}
+
+/* SEARCH SECTION */
+.search-box {
+    display: flex;
+    gap: 10px;
+}
+
+.search-box input {
+    flex: 1;
+}
+
+/* ACTION BUTTONS */
+.edit-btn {
+    background: #219653;
+    color: white;
+    padding: 8px 12px;
+    border-radius: 5px;
+}
+
+.delete-btn {
+    background: #c62828;
+    color: white;
+    padding: 8px 12px;
+    border-radius: 5px;
+}
+
+.update-btn {
+    background: #1769aa;
+    color: white;
+    padding: 8px 12px;
+    border-radius: 5px;
+}
+
+/* CHART */
+.chart-container {
+    max-width: 500px;
+    margin: 25px auto;
+}
+
+/* DASHBOARD NOTIFICATIONS */
+.notification {
+    padding: 15px;
+    border-radius: 8px;
+    margin: 15px 0;
+}
+
+/* LINKS */
+main a {
+    color: #1769aa;
+}
+
+/* RESPONSIVE DESIGN */
+@media screen and (max-width: 600px) {
+
+    main {
+        margin: 10px;
+        padding: 15px;
+    }
+
+    table {
+        font-size: 12px;
+    }
+
+    th,
+    td {
+        padding: 7px;
+    }
+
+    .search-box {
+        flex-direction: column;
+    }
+
+    header h1 {
+        font-size: 25px;
+    }
+}

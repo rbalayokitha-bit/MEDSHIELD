@@ -1,0 +1,513 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>MEDSHIELD Dashboard</title>
+
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+
+    <link rel="stylesheet"
+    href="{{ url_for('static', filename='style.css') }}">
+
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            font-family: Arial, sans-serif;
+            background: #f4f7fb;
+            color: #263449;
+        }
+
+        .layout {
+            display: flex;
+            min-height: 100vh;
+        }
+
+        .sidebar {
+            width: 245px;
+            background: #14263f;
+            color: white;
+            padding: 30px 18px;
+            flex-shrink: 0;
+        }
+
+        .brand {
+            font-size: 27px;
+            font-weight: bold;
+            margin-bottom: 5px;
+        }
+
+        .tagline {
+            font-size: 12px;
+            color: #aebdd0;
+            margin-bottom: 40px;
+        }
+
+        .sidebar h4 {
+            color: #91a5bf;
+            font-size: 11px;
+            letter-spacing: 1px;
+            margin: 25px 10px 12px;
+        }
+
+        .sidebar a {
+            display: block;
+            color: #e1eaf5;
+            text-decoration: none;
+            padding: 13px 12px;
+            border-radius: 8px;
+            margin-bottom: 7px;
+            font-size: 14px;
+        }
+
+        .sidebar a:hover,
+        .sidebar a.active {
+            background: #2875bd;
+            color: white;
+        }
+
+        .content {
+            flex: 1;
+            padding: 30px;
+            min-width: 0;
+        }
+
+        .topbar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 30px;
+        }
+
+        .topbar h1 {
+            margin: 0;
+            font-size: 26px;
+            color: #172b48;
+        }
+
+        .topbar p {
+            color: #7b8798;
+            margin-bottom: 0;
+        }
+
+        .profile {
+            background: white;
+            padding: 12px 18px;
+            border-radius: 10px;
+            font-weight: bold;
+        }
+
+        .section-title {
+            margin: 25px 0 15px;
+            font-size: 19px;
+            color: #243b59;
+        }
+
+        .cards {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(170px, 1fr));
+            gap: 18px;
+        }
+
+        .card {
+            background: white;
+            padding: 22px;
+            border-radius: 13px;
+            box-shadow: 0 3px 12px rgba(0,0,0,0.04);
+            border-bottom: 4px solid #2875bd;
+        }
+
+        .card p {
+            color: #7d8998;
+            font-size: 13px;
+            margin: 0;
+        }
+
+        .card h2 {
+            font-size: 30px;
+            margin: 13px 0 0;
+            color: #172b48;
+        }
+
+        .blue { border-color: #2875bd; }
+        .red { border-color: #e05252; }
+        .yellow { border-color: #e5ae32; }
+        .green { border-color: #2ba879; }
+        .purple { border-color: #8866d5; }
+
+        .panel {
+            background: white;
+            border-radius: 13px;
+            padding: 24px;
+            margin-top: 22px;
+            box-shadow: 0 3px 12px rgba(0,0,0,0.04);
+        }
+
+        .panel h3 {
+            margin-top: 0;
+            color: #243b59;
+        }
+
+        .chart-container {
+            max-width: 420px;
+            margin: auto;
+        }
+
+        .alert {
+            padding: 16px;
+            border-radius: 9px;
+            margin-top: 12px;
+            font-size: 14px;
+        }
+
+        .success {
+            background: #e4f7ed;
+            color: #187a48;
+        }
+
+        .warning {
+            background: #fff3d9;
+            color: #9b6900;
+        }
+
+        .management {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
+            gap: 14px;
+        }
+
+        .management a {
+            background: #f0f5fc;
+            padding: 17px;
+            border-radius: 9px;
+            color: #20578e;
+            text-decoration: none;
+            font-weight: bold;
+            font-size: 14px;
+            border: 1px solid #e0e9f5;
+        }
+
+        .management a:hover {
+            background: #dceafa;
+        }
+
+        .search-form {
+            display: flex;
+            gap: 10px;
+        }
+
+        .search-form input {
+            flex: 1;
+            padding: 13px;
+            border: 1px solid #d8e0eb;
+            border-radius: 8px;
+        }
+
+        .search-form button {
+            background: #2875bd;
+            color: white;
+            border: none;
+            padding: 12px 22px;
+            border-radius: 8px;
+            cursor: pointer;
+        }
+
+        footer {
+            text-align: center;
+            color: #8995a5;
+            margin-top: 35px;
+            font-size: 12px;
+        }
+
+        @media(max-width: 750px) {
+            .layout {
+                flex-direction: column;
+            }
+
+            .sidebar {
+                width: 100%;
+            }
+
+            .content {
+                padding: 18px;
+            }
+
+            .topbar {
+                flex-direction: column;
+                align-items: flex-start;
+                gap: 15px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="layout">
+
+    <aside class="sidebar">
+
+        <div class="brand">💊 MEDSHIELD</div>
+
+        <div class="tagline">
+            Smart Medication Safety System
+        </div>
+
+        <h4>MAIN MENU</h4>
+
+        <a href="/" class="active">🏠 Dashboard</a>
+        <a href="/add-medicine">➕ Add Medicine</a>
+        <a href="/medicines">📋 View Medicines</a>
+
+        <h4>MEDICINE SAFETY</h4>
+
+        <a href="/expiry">📅 Expiry Checker</a>
+        <a href="/duplicates">🔍 Duplicate Detection</a>
+        <a href="/search">🔎 Search Medicine</a>
+
+        <h4>STOCK MANAGEMENT</h4>
+
+        <a href="/low-stock">⚠️ Low Stock Alert</a>
+        <a href="/stock-history">📜 Stock History</a>
+
+    </aside>
+
+
+    <main class="content">
+
+        <div class="topbar">
+
+            <div>
+                <h1>Dashboard Overview</h1>
+                <p>Monitor your medicine inventory and safety.</p>
+            </div>
+
+            <div class="profile">
+                🛡️ MEDSHIELD Admin
+            </div>
+
+        </div>
+
+
+        <h2 class="section-title">Medicine Overview</h2>
+
+        <div class="cards">
+
+            <div class="card blue">
+                <p>📦 Total Medicines</p>
+                <h2>{{ total }}</h2>
+            </div>
+
+            <div class="card red">
+                <p>🔴 Expired Medicines</p>
+                <h2>{{ expired }}</h2>
+            </div>
+
+            <div class="card yellow">
+                <p>🟡 Expiring Soon</p>
+                <h2>{{ expiring_soon }}</h2>
+            </div>
+
+            <div class="card green">
+                <p>🟢 Safe Medicines</p>
+                <h2>{{ safe }}</h2>
+            </div>
+
+            <div class="card purple">
+                <p>⚠️ Low Stock Medicines</p>
+                <h2>{{ low_stock }}</h2>
+            </div>
+
+        </div>
+
+
+        <h2 class="section-title">📦 Medicine Stock Summary</h2>
+
+        <div class="cards">
+
+            <div class="card green">
+                <p>🟢 Available Stock</p>
+                <h2>{{ available_stock }}</h2>
+            </div>
+
+            <div class="card yellow">
+                <p>🟡 Low Stock</p>
+                <h2>{{ low_stock_count }}</h2>
+            </div>
+
+            <div class="card red">
+                <p>🔴 Out of Stock</p>
+                <h2>{{ out_of_stock }}</h2>
+            </div>
+
+        </div>
+
+
+        <div class="panel">
+
+            <h3>📊 Stock Distribution Chart</h3>
+
+            <div class="chart-container">
+                <canvas id="stockChart"></canvas>
+            </div>
+
+        </div>
+
+
+        <div class="panel">
+
+            <h3>🔔 Expiry Notifications</h3>
+
+            {% if expired == 0 and expiring_soon == 0 %}
+
+                <div class="alert success">
+                    ✅ All medicines are within their safe expiry period.
+                </div>
+
+            {% else %}
+
+                <div class="alert warning">
+                    ⚠️ Some medicines require expiry attention.
+                    Please check the Expiry Checker.
+                </div>
+
+            {% endif %}
+
+        </div>
+
+
+        <div class="panel">
+
+            <h3>⚠️ Low Stock Notifications</h3>
+
+            {% if low_stock == 0 %}
+
+                <div class="alert success">
+                    ✅ All medicines have sufficient stock.
+                </div>
+
+            {% else %}
+
+                <div class="alert warning">
+                    ⚠️ Some medicines have low stock.
+                    Please check Low Stock Alert.
+                </div>
+
+            {% endif %}
+
+        </div>
+
+
+        <div class="panel">
+
+            <h3>🔎 Search Medicine</h3>
+
+            <form action="/search" method="GET" class="search-form">
+
+                <input
+                    type="text"
+                    name="name"
+                    placeholder="Enter medicine name..."
+                >
+
+                <button type="submit">Search</button>
+
+            </form>
+
+        </div>
+
+
+        <div class="panel">
+
+            <h3>⚙️ Medicine Management</h3>
+
+            <div class="management">
+
+                <a href="/add-medicine">➕ Add Medicine</a>
+
+                <a href="/medicines">📋 View All Medicines</a>
+
+                <a href="/expiry">📅 Smart Expiry Checker</a>
+
+                <a href="/duplicates">🔍 Duplicate Detection</a>
+
+                <a href="/search">🔎 Search Medicine</a>
+
+                <a href="/low-stock">⚠️ Low Stock Alert</a>
+
+                <a href="/stock-history">📜 Stock Update History</a>
+
+            </div>
+
+        </div>
+
+
+        <footer>
+            MEDSHIELD © 2026 | Smart Medication Safety System
+        </footer>
+
+    </main>
+
+</div>
+
+
+<script>
+
+const ctx = document.getElementById("stockChart");
+
+new Chart(ctx, {
+
+    type: "doughnut",
+
+    data: {
+
+        labels: [
+            "Available Stock",
+            "Low Stock",
+            "Out of Stock"
+        ],
+
+        datasets: [{
+
+            data: [
+                {{ available_stock }},
+                {{ low_stock_count }},
+                {{ out_of_stock }}
+            ],
+
+            backgroundColor: [
+                "#2ba879",
+                "#e5ae32",
+                "#e05252"
+            ],
+
+            borderWidth: 2
+
+        }]
+
+    },
+
+    options: {
+
+        responsive: true,
+
+        plugins: {
+
+            legend: {
+                position: "bottom"
+            }
+
+        }
+
+    }
+
+});
+
+</script>
+
+</body>
+</html>

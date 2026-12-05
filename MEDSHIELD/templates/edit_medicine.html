@@ -1,0 +1,88 @@
+
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Edit Medicine - MEDSHIELD</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+
+<body>
+
+<header>
+    <h1>MEDSHIELD</h1>
+    <p>Smart Medication Safety System</p>
+</header>
+
+<main>
+
+    <h2>Edit Medicine</h2>
+
+    {% with messages = get_flashed_messages(with_categories=true) %}
+        {% for category, message in messages %}
+            <p class="{{ category }}">{{ message }}</p>
+        {% endfor %}
+    {% endwith %}
+
+    <form method="POST">
+
+        <label>Medicine Name:</label>
+        <input type="text" name="name"
+               value="{{ medicine.name }}" required>
+
+        <br><br>
+
+        <label>Medicine Category:</label>
+
+        <select name="category" required>
+
+            {% for category in [
+                'Tablet', 'Capsule', 'Syrup', 'Injection',
+                'Ointment', 'Drops', 'Inhaler', 'Powder', 'Other'
+            ] %}
+
+                <option value="{{ category }}"
+                    {% if medicine.category == category %}selected{% endif %}>
+                    {{ category }}
+                </option>
+
+            {% endfor %}
+
+        </select>
+
+        <br><br>
+
+        <label>Quantity:</label>
+        <input type="number" name="quantity"
+               value="{{ medicine.quantity }}" min="0" step="1" required>
+
+        <br><br>
+
+        <label>Expiry Date:</label>
+        <input type="date" name="expiry_date"
+               value="{{ medicine.expiry_date }}" required>
+
+        <br><br>
+
+        <label>Start Date:</label>
+        <input type="date" name="start_date"
+               value="{{ medicine.start_date }}" required>
+
+        <br><br>
+
+        <label>Notes:</label>
+        <textarea name="notes">{{ medicine.notes or '' }}</textarea>
+
+        <br><br>
+
+        <button type="submit">Update Medicine</button>
+
+    </form>
+
+    <br>
+
+    <a href="/medicines">Back to Medicine List</a>
+
+</main>
+
+</body>
+</html>

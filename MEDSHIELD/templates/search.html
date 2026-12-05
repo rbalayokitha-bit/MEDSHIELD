@@ -1,0 +1,80 @@
+
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Search Medicine - MEDSHIELD</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+
+<body>
+
+<header>
+    <h1>MEDSHIELD</h1>
+    <p>Smart Medication Safety System</p>
+</header>
+
+<main>
+
+    <h2>🔍 Search Medicine</h2>
+
+    <form action="/search" method="GET">
+        <label>Enter Medicine Name:</label>
+        <input
+            type="text"
+            name="q"
+            value="{{ query }}"
+            placeholder="Search medicine..."
+        >
+        <button type="submit">Search</button>
+    </form>
+
+    <hr>
+
+    {% if query %}
+
+        <h3>Search Results for "{{ query }}"</h3>
+
+        {% if medicines %}
+
+            <p class="success">
+                {{ medicines|length }} medicine(s) found.
+            </p>
+
+            <table>
+                <tr>
+                    <th>ID</th>
+                    <th>Medicine Name</th>
+                    <th>Category</th>
+                    <th>Quantity</th>
+                    <th>Expiry Date</th>
+                </tr>
+
+                {% for medicine in medicines %}
+                <tr>
+                    <td>{{ medicine.id }}</td>
+                    <td>{{ medicine.name }}</td>
+                    <td>{{ medicine.category }}</td>
+                    <td>{{ medicine.quantity }}</td>
+                    <td>{{ medicine.expiry_date }}</td>
+                </tr>
+                {% endfor %}
+
+            </table>
+
+        {% else %}
+
+            <p class="error">
+                No matching medicines found!
+            </p>
+
+        {% endif %}
+
+    {% endif %}
+
+    <br>
+    <a href="/">Back to Dashboard</a>
+
+</main>
+
+</body>
+</html>

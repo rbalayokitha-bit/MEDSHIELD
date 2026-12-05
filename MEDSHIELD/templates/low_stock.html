@@ -1,0 +1,87 @@
+
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Low Stock Alert - MEDSHIELD</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+
+<body>
+
+<header>
+    <h1>MEDSHIELD</h1>
+    <p>Smart Medication Safety System</p>
+</header>
+
+<main>
+
+    <h2>📦 Low Stock Alert</h2>
+
+    <p>Medicines with quantity below 5.</p>
+
+    {% if medicines %}
+
+        <p class="warning">
+            ⚠️ Warning! Some medicines have low stock.
+        </p>
+
+        <table>
+
+            <tr>
+                <th>ID</th>
+                <th>Medicine Name</th>
+                <th>Category</th>
+                <th>Quantity</th>
+                <th>Stock Status</th>
+                <th>Action</th>
+            </tr>
+
+            {% for medicine in medicines %}
+
+            <tr>
+
+                <td>{{ medicine.id }}</td>
+                <td>{{ medicine.name }}</td>
+                <td>{{ medicine.category }}</td>
+                <td>{{ medicine.quantity }}</td>
+
+                <td>
+                    {% if medicine.quantity == 0 %}
+                        <span class="status-badge expired">
+                            🔴 Out of Stock
+                        </span>
+                    {% else %}
+                        <span class="status-badge expiring">
+                            🟡 Low Stock
+                        </span>
+                    {% endif %}
+                </td>
+
+                <td>
+                    <a href="/edit/{{ medicine.id }}">
+                        <button type="button">Update Stock</button>
+                    </a>
+                </td>
+
+            </tr>
+
+            {% endfor %}
+
+        </table>
+
+    {% else %}
+
+        <p class="success">
+            ✅ All medicines have sufficient stock!
+        </p>
+
+    {% endif %}
+
+    <br>
+
+    <a href="/">Back to Dashboard</a>
+
+</main>
+
+</body>
+</html>

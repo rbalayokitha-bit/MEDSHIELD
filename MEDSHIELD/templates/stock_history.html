@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Stock History - MEDSHIELD</title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='style.css') }}">
+</head>
+
+<body>
+
+<header>
+    <h1>MEDSHIELD</h1>
+    <p>Smart Medication Safety System</p>
+</header>
+
+<main>
+
+    <h2>📋 Medicine Stock Update History</h2>
+
+    <p>Track all previous medicine stock changes.</p>
+
+    {% if history %}
+
+    <table>
+
+        <tr>
+            <th>ID</th>
+            <th>Medicine Name</th>
+            <th>Previous Stock</th>
+            <th>Updated Stock</th>
+            <th>Date and Time</th>
+        </tr>
+
+        {% for item in history %}
+
+        <tr>
+            <td>{{ item.id }}</td>
+            <td>{{ item.medicine_name }}</td>
+            <td>{{ item.previous_quantity }}</td>
+            <td>{{ item.updated_quantity }}</td>
+            <td>{{ item.update_date }}</td>
+        </tr>
+
+        {% endfor %}
+
+    </table>
+
+    {% else %}
+
+    <p class="warning">
+        No stock update history available yet.
+    </p>
+
+    {% endif %}
+
+    <br>
+
+    <a href="/">Back to Dashboard</a>
+
+</main>
+
+</body>
+</html>

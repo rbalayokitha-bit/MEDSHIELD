@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Medicine Expiry Checker - MEDSHIELD</title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='style.css') }}">
+
+</head>
+
+<body>
+
+<header>
+    <h1>MEDSHIELD</h1>
+    <p>Smart Medication Safety System</p>
+</header>
+
+<main>
+
+    <h2>📅 Medicine Expiry Checker</h2>
+
+    <p>Check the expiry status of all medicines.</p>
+
+    <table>
+
+        <tr>
+            <th>ID</th>
+            <th>Medicine Name</th>
+            <th>Category</th>
+            <th>Expiry Date</th>
+            <th>Days Remaining</th>
+            <th>Expiry Status</th>
+        </tr>
+
+        {% for medicine in medicines %}
+
+        <tr>
+            <td>{{ medicine.id }}</td>
+
+            <td>{{ medicine.name }}</td>
+
+            <td>{{ medicine.category }}</td>
+
+            <td>{{ medicine.expiry_date }}</td>
+
+            <td class="days-remaining">Calculating...</td>
+
+            <td class="expiry-status">Checking...</td>
+        </tr>
+
+        {% endfor %}
+
+    </table>
+
+    <br>
+
+    <a href="/">⬅ Back to Dashboard</a>
+
+</main>
+
+<script>
+
+document.addEventListener("DOMContentLoaded", function() {
+
+    const rows = document.querySelectorAll("table tr");
+
+    const today = new Date();
+    today.setHours(0, 0, 0, 0);
+
+    rows.forEach(function(row, index) {
+
+        if (index === 0) return;
+
+        const expiryText = row.cells[3].textContent.trim();
+
+        const expiryDate = new Date(expiryText + "T00:00:00");
+
+        const daysCell = row.querySelector(".days-remaining");
+        const statusCell = row.querySelector(".expiry-status");
+
+        if (isNaN(expiryDate.getTime())) {
+            daysCell.textContent = "Invalid date";
+            statusCell.textContent = "Unknown";
+            return;
+        }
+
+        const difference = expiryDate - today;
+
+        const days = Math.ceil(
+            difference / (1000 * 60 * 60 * 24)
+        );
+
+        daysCell.textContent = days;
+
+        if (days < 0) {
+
+            statusCell.textContent = "🔴 Expired";
+            statusCell.className = "expiry-status status-badge expired";
+
+        } else if (days <= 30) {
+
+            statusCell.textContent = "🟡 Expiring Soon";
+            statusCell.className = "expiry-status status-badge expiring";
+
+        } else {
+
+            statusCell.textContent = "🟢 Safe";
+            statusCell.className = "expiry-status status-badge safe";
+
+        }
+
+    });
+
+});
+
+</script>
+
+</body>
+</html>

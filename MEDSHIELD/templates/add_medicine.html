@@ -1,0 +1,81 @@
+
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Add Medicine - MEDSHIELD</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+
+<body>
+
+<header>
+    <h1>MEDSHIELD</h1>
+    <p>Smart Medication Safety System</p>
+</header>
+
+<main>
+
+    <h2>Add New Medicine</h2>
+
+    {% with messages = get_flashed_messages(with_categories=true) %}
+        {% for category, message in messages %}
+            <p class="{{ category }}">{{ message }}</p>
+        {% endfor %}
+    {% endwith %}
+
+    <form method="POST">
+
+        <label>Medicine Name:</label>
+        <input type="text" name="name" placeholder="Enter medicine name" required>
+
+        <br><br>
+
+        <label>Medicine Category:</label>
+
+        <select name="category" required>
+            <option value="">-- Select Category --</option>
+            <option value="Tablet">Tablet</option>
+            <option value="Capsule">Capsule</option>
+            <option value="Syrup">Syrup</option>
+            <option value="Injection">Injection</option>
+            <option value="Ointment">Ointment</option>
+            <option value="Drops">Drops</option>
+            <option value="Inhaler">Inhaler</option>
+            <option value="Powder">Powder</option>
+            <option value="Other">Other</option>
+        </select>
+
+        <br><br>
+
+        <label>Quantity:</label>
+        <input type="number" name="quantity" min="0" step="1" required>
+
+        <br><br>
+
+        <label>Expiry Date:</label>
+        <input type="date" name="expiry_date" required>
+
+        <br><br>
+
+        <label>Start Date:</label>
+        <input type="date" name="start_date" required>
+
+        <br><br>
+
+        <label>Notes:</label>
+        <textarea name="notes" placeholder="Enter additional notes"></textarea>
+
+        <br><br>
+
+        <button type="submit">Save Medicine</button>
+
+    </form>
+
+    <br>
+
+    <a href="/">Back to Dashboard</a>
+
+</main>
+
+</body>
+</html>
